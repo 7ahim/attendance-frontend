@@ -1,16 +1,19 @@
 'use client';
 
+import { useState } from 'react';
+import { AttendanceHistory } from '@/components/AttendanceHistory';
 import { RequireRole } from '@/components/RequireRole';
-import { useAuth } from '@/components/AuthProvider';
+import { TodayCard } from '@/components/TodayCard';
 
-// Placeholder so login has somewhere to land. STEP 3 replaces it with the real dashboard.
+// Every role can check in (the backend allows it), so this page has no role restriction.
 export default function DashboardPage() {
-  const { user } = useAuth();
+  const [refreshKey, setRefreshKey] = useState(0);
 
   return (
     <RequireRole>
-      <h1 className="text-2xl font-semibold">Dashboard</h1>
-      <p className="mt-2 text-slate-600">Welcome, {user?.name}.</p>
+      <h1 className="mb-4 text-2xl font-semibold">Dashboard</h1>
+      <TodayCard onChanged={() => setRefreshKey((n) => n + 1)} />
+      <AttendanceHistory refreshKey={refreshKey} />
     </RequireRole>
   );
 }
