@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { api, ApiError } from '@/lib/api';
@@ -23,8 +23,9 @@ describe('MyLeaveList', () => {
     render(<MyLeaveList />);
 
     expect(screen.getByRole('status')).toHaveTextContent(/loading/i);
-    expect(await screen.findByRole('table')).toBeInTheDocument();
-    expect(screen.getByText('Approved')).toBeInTheDocument();
+    const table = await screen.findByRole('table');
+    // "Approved" is also an option in the status filter, so look only inside the table
+    expect(within(table).getByText('Approved')).toBeInTheDocument();
   });
 
   it('shows an empty state when there are no requests', async () => {

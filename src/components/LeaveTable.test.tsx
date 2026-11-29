@@ -16,7 +16,10 @@ describe('LeaveTable', () => {
       />,
     );
 
-    expect(screen.getByText(`${formatDate('2026-03-10')} to ${formatDate('2026-03-12')}`, { exact: false })).toBeInTheDocument();
+    // all three rows use the same dates, so the range text appears once per row
+    expect(
+      screen.getAllByText(`${formatDate('2026-03-10')} to ${formatDate('2026-03-12')}`),
+    ).toHaveLength(3);
     expect(screen.getByText('Pending')).toBeInTheDocument();
     expect(screen.getByText('Approved')).toBeInTheDocument();
     expect(screen.getByText('Rejected')).toBeInTheDocument();
