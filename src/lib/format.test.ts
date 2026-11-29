@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { daysAgoLocal, formatDate, formatMinutes, formatTime, todayLocal, toDateInput } from './format';
+import {
+  currentMonthLocal,
+  daysAgoLocal,
+  formatDate,
+  formatMinutes,
+  formatTime,
+  todayLocal,
+  toDateInput,
+} from './format';
 
 describe('format helpers', () => {
   it('turns a Date into YYYY-MM-DD with zero padding', () => {
@@ -9,6 +17,11 @@ describe('format helpers', () => {
   it('daysAgoLocal(0) is today and larger numbers go back in time', () => {
     expect(daysAgoLocal(0)).toBe(todayLocal());
     expect(daysAgoLocal(30) < todayLocal()).toBe(true);
+  });
+
+  it('gives the current month as YYYY-MM', () => {
+    expect(currentMonthLocal()).toMatch(/^\d{4}-\d{2}$/);
+    expect(todayLocal().startsWith(currentMonthLocal())).toBe(true);
   });
 
   it('formats minutes as hours and minutes', () => {
