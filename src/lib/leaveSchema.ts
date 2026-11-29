@@ -30,20 +30,20 @@ export const leaveSchema = z
 
     if (value.startDate < todayLocal()) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: 'custom',
         path: ['startDate'],
         message: 'Leave cannot start in the past',
       });
     }
     if (value.endDate < value.startDate) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: 'custom',
         path: ['endDate'],
         message: 'End date must not be before the start date',
       });
     } else if (daysInclusive(value.startDate, value.endDate) > MAX_LEAVE_DAYS) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: 'custom',
         path: ['endDate'],
         message: `A request can cover at most ${MAX_LEAVE_DAYS} days`,
       });
