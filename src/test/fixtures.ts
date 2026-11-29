@@ -1,4 +1,4 @@
-import type { AttendanceListItem, Paginated } from '@/lib/types';
+import type { AttendanceListItem, LeaveListItem, Paginated } from '@/lib/types';
 
 // Test data builders, shared by the component tests.
 export function attendanceRow(overrides: Partial<AttendanceListItem> = {}): AttendanceListItem {
@@ -12,6 +12,24 @@ export function attendanceRow(overrides: Partial<AttendanceListItem> = {}): Atte
     isLate: false,
     leftEarly: false,
     workedMinutes: null,
+    userName: 'Eva',
+    departmentId: null,
+    departmentName: null,
+    ...overrides,
+  };
+}
+
+export function leaveRow(overrides: Partial<LeaveListItem> = {}): LeaveListItem {
+  return {
+    id: 'l1',
+    userId: 'u1',
+    startDate: '2026-03-10',
+    endDate: '2026-03-12',
+    reason: 'Family event',
+    status: 'pending',
+    reviewedBy: null,
+    reviewedAt: null,
+    createdAt: '2026-03-01T05:00:00.000Z',
     userName: 'Eva',
     departmentId: null,
     departmentName: null,
