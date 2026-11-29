@@ -11,6 +11,11 @@ export function todayLocal(): string {
   return toDateInput(new Date());
 }
 
+// "YYYY-MM" of the current month (the format <input type="month"> and the reports API use).
+export function currentMonthLocal(): string {
+  return todayLocal().slice(0, 7);
+}
+
 export function daysAgoLocal(days: number): string {
   const date = new Date();
   date.setDate(date.getDate() - days);
