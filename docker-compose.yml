@@ -1,0 +1,22 @@
+# Runs ONLY the frontend. The backend lives in its own repo (attendance-backend):
+# start it first and keep it on http://localhost:3000.
+services:
+  frontend:
+    build:
+      context: .
+      args:
+        # Address of the backend AS THE BROWSER SEES IT (not as the container sees it).
+        # Docker Compose reads this from your shell or from a file named ".env" next to this file.
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:3000}
+    image: attendance-frontend:local
+    ports:
+      - "3001:3001" # the backend only accepts requests from http://localhost:3001 by default
+    restart: unless-stopped
+    # Hardening: nothing in the container needs these.
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true

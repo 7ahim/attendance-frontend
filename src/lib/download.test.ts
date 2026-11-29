@@ -16,18 +16,17 @@ describe('saveBlob', () => {
     vi.useFakeTimers();
     URL.createObjectURL = vi.fn(() => 'blob:fake-url');
     URL.revokeObjectURL = vi.fn();
-    let clicked: HTMLAnchorElement | null = null;
-    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (
-      this: HTMLAnchorElement,
-    ) {
-      clicked = this;
-    });
+    // jsdom cannot really download or navigate, so the click does nothing.
+    const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => undefined);
+    // Lets us look at the link that was added to the page (it is removed again afterwards).
+    const append = vi.spyOn(document.body, 'appendChild');
 
     saveBlob(new Blob(['a,b']), 'attendance-report-2026-03.csv');
 
-    const link = clicked as HTMLAnchorElement | null;
-    expect(link?.download).toBe('attendance-report-2026-03.csv');
-    expect(link?.href).toBe('blob:fake-url');
+    const link = append.mock.calls[0]?.[0] as HTMLAnchorElement;
+    expect(link.download).toBe('attendance-report-2026-03.csv');
+    expect(link.href).toBe('blob:fake-url');
+    expect(click).toHaveBeenCalledOnce();
     expect(document.querySelector('a[download]')).toBeNull(); // the link is removed again
 
     vi.advanceTimersByTime(1000);
