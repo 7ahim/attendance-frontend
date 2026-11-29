@@ -33,6 +33,13 @@ ENV HOSTNAME=0.0.0.0
 COPY --from=builder --chown=node:node /app/.next/standalone ./
 COPY --from=builder --chown=node:node /app/.next/static ./.next/static
 
+# The app only needs the "node" program. npm, npx, corepack and yarn are build tools: removing them
+# makes the image smaller and removes every vulnerability that lives inside them
+# (Trivy found one in the sigstore package bundled with npm).
+RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack \
+    /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack \
+    /usr/local/bin/yarn /usr/local/bin/yarnpkg /opt/yarn-*
+
 # The official node image already has an unprivileged user called "node". Never run as root.
 USER node
 
