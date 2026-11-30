@@ -52,17 +52,17 @@ export function LoginForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-4 rounded-lg bg-white p-6 shadow">
-      <h2 className="text-lg font-semibold">Sign in</h2>
+    <form onSubmit={handleSubmit} noValidate className="card space-y-5 sm:p-8">
+      <h2 className="section-title">Sign in</h2>
 
       {formError && (
-        <p role="alert" className="rounded border border-red-200 bg-red-50 p-2 text-sm text-red-800">
+        <p role="alert" className="alert alert-error">
           {formError}
         </p>
       )}
 
       <div>
-        <label htmlFor="email" className="block text-sm font-medium">
+        <label htmlFor="email" className="label">
           Email
         </label>
         <input
@@ -72,17 +72,17 @@ export function LoginForm() {
           autoComplete="email"
           aria-invalid={fieldErrors.email ? true : undefined}
           aria-describedby={fieldErrors.email ? 'email-error' : undefined}
-          className="mt-1 w-full rounded border border-slate-300 px-3 py-2"
+          className="field"
         />
         {fieldErrors.email && (
-          <p id="email-error" className="mt-1 text-sm text-red-700">
+          <p id="email-error" className="field-error">
             {fieldErrors.email}
           </p>
         )}
       </div>
 
       <div>
-        <label htmlFor="password" className="block text-sm font-medium">
+        <label htmlFor="password" className="label">
           Password
         </label>
         <input
@@ -92,20 +92,16 @@ export function LoginForm() {
           autoComplete="current-password"
           aria-invalid={fieldErrors.password ? true : undefined}
           aria-describedby={fieldErrors.password ? 'password-error' : undefined}
-          className="mt-1 w-full rounded border border-slate-300 px-3 py-2"
+          className="field"
         />
         {fieldErrors.password && (
-          <p id="password-error" className="mt-1 text-sm text-red-700">
+          <p id="password-error" className="field-error">
             {fieldErrors.password}
           </p>
         )}
       </div>
 
-      <button
-        type="submit"
-        disabled={submitting}
-        className="w-full rounded bg-slate-900 px-4 py-2 text-white hover:bg-slate-700 disabled:opacity-50"
-      >
+      <button type="submit" disabled={submitting} className="btn btn-primary w-full">
         {submitting ? 'Signing in...' : 'Sign in'}
       </button>
     </form>
