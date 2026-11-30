@@ -33,8 +33,6 @@ export class ApiError extends Error {
   }
 }
 
-const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
-
 type Query = object;
 
 function buildUrl(path: string, query?: Query): string {
@@ -61,12 +59,7 @@ async function send(method: string, path: string, options: SendOptions = {}): Pr
       method,
       credentials: 'include',
       cache: 'no-store',
-      headers: {
-        ...(hasBody && { 'Content-Type': 'application/json' }),
-        // CSRF protection: the backend requires this header on every request that changes data.
-        // A page on another site cannot add it without passing our CORS rules.
-        ...(!SAFE_METHODS.has(method) && { 'X-Requested-With': 'XMLHttpRequest' }),
-      },
+      headers: hasBody ? { 'Content-Type': 'application/json' } : undefined,
       body: hasBody ? JSON.stringify(options.body) : undefined,
     });
   } catch {

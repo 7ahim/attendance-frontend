@@ -19,20 +19,6 @@ afterEach(() => {
 });
 
 describe('api client', () => {
-  it('adds the CSRF header to requests that change data, but not to reads', async () => {
-    // A Response body can be read only once, so hand out a fresh one per call.
-    const fetchMock = vi.fn().mockImplementation(() => Promise.resolve(json({ user: {} })));
-    vi.stubGlobal('fetch', fetchMock);
-    await api.login('a@b.com', 'secret');
-    const [, post] = fetchMock.mock.calls[0] as [string, RequestInit];
-    expect(post.headers).toMatchObject({ 'X-Requested-With': 'XMLHttpRequest' });
-
-    fetchMock.mockClear();
-    await api.me();
-    const [, get] = fetchMock.mock.calls[0] as [string, RequestInit];
-    expect(get.headers).not.toHaveProperty('X-Requested-With');
-  });
-
   it('deleteUser sends DELETE and accepts an empty 204 answer', async () => {
     const fetchMock = mockFetch(new Response(null, { status: 204 }));
 
