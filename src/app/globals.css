@@ -5,10 +5,24 @@
 /* Base styles for plain HTML elements, so every page is consistent
    without repeating classes in each component. */
 @layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply overflow-x-hidden;
+  }
   h1,
   h2,
   h3 {
     @apply tracking-tight;
+  }
+  /* 16px inputs stop iOS Safari from zooming the page when a field is focused. */
+  @media (max-width: 639px) {
+    input,
+    select,
+    textarea {
+      font-size: 16px;
+    }
   }
 
   /* One visible keyboard focus style for links and buttons. */
@@ -74,7 +88,14 @@
   }
   /* Filters sit directly on the page background, as separate white controls. */
   .toolbar {
-    @apply flex flex-wrap items-end gap-3;
+    @apply flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end;
+  }
+  /* Filter controls fill the row on a phone and get a fixed width from sm: up. */
+  .toolbar .field {
+    @apply w-full sm:w-44;
+  }
+  .toolbar .field-wide {
+    @apply sm:w-52;
   }
 
   /* Summary cards: an icon tile, a title, and a row of big numbers */
@@ -85,13 +106,13 @@
     @apply flex divide-x divide-slate-200;
   }
   .metric {
-    @apply flex-1 px-4 first:pl-0 last:pr-0;
+    @apply min-w-0 flex-1 px-3 first:pl-0 last:pr-0 sm:px-4;
   }
   .metric-label {
     @apply text-sm text-slate-500;
   }
   .metric-value {
-    @apply mt-1 text-2xl font-semibold tabular-nums text-slate-900;
+    @apply mt-1 text-xl font-semibold tabular-nums text-slate-900 sm:text-2xl;
   }
 
   /* Tables: wrap the table in .table-wrap, give the table .data-table */
@@ -114,12 +135,51 @@
     @apply border-b last:border-0;
   }
 
+  /* On a phone (below sm) a .data-table-stack table turns each row into a small card:
+     the header row is hidden and every cell shows its column name from data-label. */
+  @media (max-width: 639px) {
+    .data-table-stack,
+    .data-table-stack tbody,
+    .data-table-stack tr,
+    .data-table-stack td {
+      display: block;
+      width: 100%;
+    }
+    .data-table-stack thead {
+      /* Visually hidden, still available to screen readers. */
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+    }
+    .data-table-stack tbody tr {
+      @apply px-4 py-3;
+    }
+    .data-table-stack tbody tr:hover {
+      background: transparent;
+    }
+    .data-table-stack td {
+      @apply flex items-start justify-between gap-4 whitespace-normal px-0 py-1.5;
+    }
+    .data-table-stack td::before {
+      content: attr(data-label);
+      @apply shrink-0 text-xs font-medium uppercase tracking-wide text-slate-500;
+    }
+    .data-table-stack td[data-label='']::before {
+      content: none;
+    }
+    .data-table-stack td > * {
+      @apply min-w-0 text-right;
+    }
+  }
+
   /* Forms */
   .label {
     @apply mb-1.5 block text-sm font-medium text-slate-600;
   }
   .field {
-    @apply w-full rounded border border-slate-300 bg-white px-3 py-2 text-sm;
+    @apply w-full min-w-0 rounded border border-slate-300 bg-white px-3 py-2 text-sm;
   }
   /* Tailwind has no built-in aria-invalid variant, so this is plain CSS. */
   .field[aria-invalid='true'] {
@@ -137,7 +197,7 @@
     @apply enabled:hover:-translate-y-px enabled:hover:shadow-md enabled:active:translate-y-0 enabled:active:scale-[0.98] enabled:active:shadow-sm;
   }
   .btn-sm {
-    @apply px-3 py-1.5;
+    @apply px-3 py-2 sm:py-1.5;
   }
   .btn-primary {
     @apply bg-brand-700 text-white enabled:hover:bg-brand-800 enabled:hover:shadow-brand-700/30;
