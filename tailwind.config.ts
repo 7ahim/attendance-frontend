@@ -11,9 +11,9 @@ const config: Config = {
         brand: {
           50: '#ecf6f3',
           100: '#d2ebe4',
-          600: '#1f7a65',
-          700: '#1a6252',
-          800: '#154e42',
+          600: '#3fb596', // navbar logo (light, so it stands out on the navy bar)
+          700: '#34a285', // main: primary buttons, login logo (was #1a6252, too dark)
+          800: '#2b8a71', // button hover: a little darker than the main color
         },
         // Light blue-grey page background (cards are white on top of it).
         canvas: '#eef3f9',
