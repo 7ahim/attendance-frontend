@@ -12,7 +12,12 @@ describe('navFor', () => {
     expect(hrefs('manager')).toEqual(['/dashboard', '/leave', '/team', '/team/leave', '/reports']);
   });
 
-  it('shows admins the same links as managers', () => {
-    expect(hrefs('admin')).toEqual(hrefs('manager'));
+  it('shows admins the team pages, reports and Users, but not My leave', () => {
+    expect(hrefs('admin')).toEqual(['/dashboard', '/team', '/team/leave', '/reports', '/users']);
+  });
+
+  it('shows the Users page only to admins', () => {
+    expect(hrefs('manager')).not.toContain('/users');
+    expect(hrefs('employee')).not.toContain('/users');
   });
 });

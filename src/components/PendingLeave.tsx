@@ -11,8 +11,8 @@ import { SectionLoader } from './Loader';
 
 const PAGE_SIZE = 20;
 
-// The backend decides who may review what: nobody can review their own request, and a
-// manager can only review employees of their own department (403 otherwise).
+// The backend decides who may review what and only sends requests the viewer can act on:
+// a manager gets the employees of their own department, an admin gets the managers.
 export function PendingLeave() {
   const { user, expireSession } = useAuth();
   const [page, setPage] = useState(1);

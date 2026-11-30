@@ -19,6 +19,25 @@ afterEach(() => {
 });
 
 describe('api client', () => {
+  it('deleteUser sends DELETE and accepts an empty 204 answer', async () => {
+    const fetchMock = mockFetch(new Response(null, { status: 204 }));
+
+    await expect(api.deleteUser('u1')).resolves.toBeUndefined();
+
+    const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
+    expect(url).toBe('http://localhost:3000/users/u1');
+    expect(init.method).toBe('DELETE');
+  });
+
+  it('deleteUser turns an error answer into an ApiError', async () => {
+    mockFetch(json({ error: 'You cannot delete your own account' }, 400));
+
+    await expect(api.deleteUser('me')).rejects.toMatchObject({
+      status: 400,
+      message: 'You cannot delete your own account',
+    });
+  });
+
   it('always sends credentials and parses the JSON answer', async () => {
     const user = { id: '1', name: 'Eva', email: 'eva@x.com', role: 'employee', departmentId: null };
     const fetchMock = mockFetch(json({ user }));
