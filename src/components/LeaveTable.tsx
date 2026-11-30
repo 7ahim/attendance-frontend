@@ -19,7 +19,7 @@ interface LeaveTableProps {
 export function LeaveTable({ rows, showEmployee = false, actions }: LeaveTableProps) {
   return (
     <div className="table-wrap">
-      <table className="data-table">
+      <table className="data-table data-table-stack">
         <thead>
           <tr>
             {showEmployee && <th>Employee</th>}
@@ -38,13 +38,13 @@ export function LeaveTable({ rows, showEmployee = false, actions }: LeaveTablePr
                 : `${formatDate(row.startDate)} to ${formatDate(row.endDate)}`;
             return (
               <tr key={row.id}>
-                {showEmployee && <td className="align-top font-medium text-slate-900">{row.userName}</td>}
-                <td className="whitespace-nowrap align-top">{dates}</td>
-                <td className="max-w-xs break-words align-top">{row.reason}</td>
-                <td className="align-top">
+                {showEmployee && <td data-label="Employee" className="align-top font-medium text-slate-900">{row.userName}</td>}
+                <td data-label="Dates" className="align-top sm:whitespace-nowrap">{dates}</td>
+                <td data-label="Reason" className="max-w-xs break-words align-top">{row.reason}</td>
+                <td data-label="Status" className="align-top">
                   <Badge tone={badge.tone}>{badge.label}</Badge>
                 </td>
-                {actions && <td className="align-top">{actions(row)}</td>}
+                {actions && <td data-label="" className="align-top">{actions(row)}</td>}
               </tr>
             );
           })}

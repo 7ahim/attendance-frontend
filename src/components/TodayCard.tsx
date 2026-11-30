@@ -105,7 +105,7 @@ export function TodayCard({ onChanged }: TodayCardProps) {
           </div>
         </div>
 
-        <div className="flex gap-3">
+        <div className="grid grid-cols-2 gap-3 sm:flex">
           <button
             type="button"
             onClick={() => act('check-in')}

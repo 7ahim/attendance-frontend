@@ -15,6 +15,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: '#121a2e',
+  width: 'device-width',
+  initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -31,7 +33,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <AuthProvider>
           <AppSplash />
           <Navbar />
-          <main id="main" className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+          <main id="main" className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
             {children}
           </main>
         </AuthProvider>

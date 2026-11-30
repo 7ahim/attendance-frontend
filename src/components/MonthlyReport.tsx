@@ -65,7 +65,7 @@ export function MonthlyReport() {
             type="month"
             value={month}
             onChange={(e) => setMonth(e.target.value)}
-            className="field w-44"
+            className="field"
           />
         </div>
         <PeoplePicker value={people} onChange={setPeople} />
@@ -73,7 +73,7 @@ export function MonthlyReport() {
           type="button"
           onClick={downloadCsv}
           disabled={downloading || monthError !== null}
-          className="btn btn-primary sm:ml-auto"
+          className="btn btn-primary w-full sm:ml-auto sm:w-auto"
         >
           {downloading ? 'Downloading...' : 'Download CSV'}
         </button>
@@ -105,7 +105,7 @@ export function MonthlyReport() {
           <div className="space-y-4">
             <ReportSummary rows={data.data} />
             <div className="table-wrap">
-              <table className="data-table">
+              <table className="data-table data-table-stack">
                 <thead>
                   <tr>
                     <th>Employee</th>
@@ -120,13 +120,13 @@ export function MonthlyReport() {
                 <tbody>
                   {data.data.map((row) => (
                     <tr key={row.userId}>
-                      <td className="font-medium text-slate-900">{row.name}</td>
-                      <td>{row.departmentName ?? '-'}</td>
-                      <td className="tabular-nums">{row.daysPresent}</td>
-                      <td className="tabular-nums">{row.lateCount}</td>
-                      <td className="tabular-nums">{row.earlyLeaveCount}</td>
-                      <td className="tabular-nums">{row.leaveDays}</td>
-                      <td className="tabular-nums">{`${row.totalHours} h`}</td>
+                      <td data-label="Employee" className="font-medium text-slate-900">{row.name}</td>
+                      <td data-label="Department">{row.departmentName ?? '-'}</td>
+                      <td data-label="Days present" className="tabular-nums">{row.daysPresent}</td>
+                      <td data-label="Late" className="tabular-nums">{row.lateCount}</td>
+                      <td data-label="Left early" className="tabular-nums">{row.earlyLeaveCount}</td>
+                      <td data-label="Leave days" className="tabular-nums">{row.leaveDays}</td>
+                      <td data-label="Total hours" className="tabular-nums">{`${row.totalHours} h`}</td>
                     </tr>
                   ))}
                 </tbody>

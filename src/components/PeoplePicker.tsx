@@ -47,7 +47,7 @@ export function PeoplePicker({ value, onChange }: PeoplePickerProps) {
             id="people-department"
             value={value.departmentId}
             onChange={(e) => onChange({ departmentId: e.target.value, userId: '' })}
-            className="field w-52"
+            className="field field-wide"
           >
             <option value="">All departments</option>
             {departments.data?.data.map((department) => (
@@ -68,7 +68,7 @@ export function PeoplePicker({ value, onChange }: PeoplePickerProps) {
           value={value.userId}
           disabled={!departmentId}
           onChange={(e) => onChange({ ...value, userId: e.target.value })}
-          className="field w-52 disabled:opacity-50"
+          className="field field-wide disabled:opacity-50"
         >
           <option value="">All employees</option>
           {members.data?.data.map((member) => (
@@ -81,7 +81,7 @@ export function PeoplePicker({ value, onChange }: PeoplePickerProps) {
       </div>
 
       {isAdmin && !departmentId && (
-        <p className="pb-2 text-sm text-slate-500">Choose a department to pick one employee.</p>
+        <p className="text-sm text-slate-500 sm:pb-2">Choose a department to pick one employee.</p>
       )}
       {departments.error && <p className="field-error pb-2">{departments.error}</p>}
       {members.error && <p className="field-error pb-2">{members.error}</p>}

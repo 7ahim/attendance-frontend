@@ -222,7 +222,7 @@ export function UserManager() {
           )}
         </div>
 
-        <button type="submit" disabled={submitting} className="btn btn-primary">
+        <button type="submit" disabled={submitting} className="btn btn-primary w-full sm:w-auto">
           {submitting ? 'Creating...' : 'Create account'}
         </button>
       </form>
@@ -257,7 +257,7 @@ export function UserManager() {
         ) : users.data ? (
           <>
             <div className="table-wrap">
-              <table className="data-table">
+              <table className="data-table data-table-stack">
                 <thead>
                   <tr>
                     <th>Name</th>
@@ -270,15 +270,15 @@ export function UserManager() {
                 <tbody>
                   {users.data.data.map((row) => (
                     <tr key={row.id}>
-                      <td className="font-medium text-slate-900">{row.name}</td>
-                      <td className="break-all">{row.email}</td>
-                      <td>
+                      <td data-label="Name" className="font-medium text-slate-900">{row.name}</td>
+                      <td data-label="Email" className="break-all">{row.email}</td>
+                      <td data-label="Role">
                         <Badge tone={ROLE_TONE[row.role]}>
                           <span className="capitalize">{row.role}</span>
                         </Badge>
                       </td>
-                      <td>{row.departmentName ?? '-'}</td>
-                      <td>
+                      <td data-label="Department">{row.departmentName ?? '-'}</td>
+                      <td data-label="Actions">
                         {row.id === me?.id ? (
                           <span className="text-slate-500">You</span>
                         ) : confirmId === row.id ? (

@@ -38,7 +38,7 @@ export function MyLeaveList({ refreshKey = 0 }: { refreshKey?: number }) {
               setStatus(e.target.value as LeaveStatus | '');
               setPage(1);
             }}
-            className="field w-44"
+            className="field"
           >
             <option value="">All</option>
             <option value="pending">Pending</option>

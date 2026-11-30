@@ -12,7 +12,7 @@ interface AttendanceTableProps {
 export function AttendanceTable({ rows, showEmployee = false }: AttendanceTableProps) {
   return (
     <div className="table-wrap">
-      <table className="data-table">
+      <table className="data-table data-table-stack">
         <thead>
           <tr>
             <th>Date</th>
@@ -24,16 +24,16 @@ export function AttendanceTable({ rows, showEmployee = false }: AttendanceTableP
         <tbody>
           {rows.map((row) => (
             <tr key={row.id ?? `${row.userId}-${row.workDate}`}>
-              <td className="whitespace-nowrap font-medium text-slate-900">{formatDate(row.workDate)}</td>
+              <td data-label="Date" className="whitespace-nowrap font-medium text-slate-900">{formatDate(row.workDate)}</td>
               {showEmployee && (
-                <td>
+                <td data-label="Employee">
                   <div className="flex items-center gap-3">
                     <Avatar name={row.userName} />
                     <span className="font-medium text-slate-900">{row.userName}</span>
                   </div>
                 </td>
               )}
-              <td className="space-x-1">
+              <td data-label="Status" className="space-x-1">
                 {row.status === 'on_leave' ? (
                   <Badge tone="blue">On leave</Badge>
                 ) : row.checkOutAt ? (
@@ -44,7 +44,7 @@ export function AttendanceTable({ rows, showEmployee = false }: AttendanceTableP
                 {row.isLate && <Badge tone="amber">Late</Badge>}
                 {row.leftEarly && <Badge tone="orange">Left early</Badge>}
               </td>
-              <td>
+              <td data-label="Clock-in & Out">
                 {row.checkInAt ? (
                   // check-in time, a line with the hours worked, check-out time.
                   // A late check-in and an early check-out are shown in orange.
