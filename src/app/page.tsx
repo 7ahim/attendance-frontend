@@ -15,7 +15,15 @@ export default function HomePage() {
   }, [status, router]);
 
   if (status === 'error') {
-    return <p role="alert">We could not reach the server. Please try again later.</p>;
+    return (
+      <p role="alert" className="alert alert-error">
+        We could not reach the server. Please try again later.
+      </p>
+    );
   }
-  return <p role="status">Loading...</p>;
+  return (
+    <p role="status" className="text-slate-500">
+      Loading...
+    </p>
+  );
 }
