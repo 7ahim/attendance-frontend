@@ -42,7 +42,7 @@ export function AttendanceHistory({ refreshKey = 0 }: { refreshKey?: number }) {
               setFrom(e.target.value);
               setPage(1);
             }}
-            className="field w-44"
+            className="field"
           />
         </div>
         <div>
@@ -57,7 +57,7 @@ export function AttendanceHistory({ refreshKey = 0 }: { refreshKey?: number }) {
               setTo(e.target.value);
               setPage(1);
             }}
-            className="field w-44"
+            className="field"
           />
         </div>
       </div>

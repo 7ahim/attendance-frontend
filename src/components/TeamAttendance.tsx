@@ -54,7 +54,7 @@ export function TeamAttendance() {
               setFrom(e.target.value);
               setPage(1);
             }}
-            className="field w-44"
+            className="field"
           />
         </div>
         <div>
@@ -69,7 +69,7 @@ export function TeamAttendance() {
               setTo(e.target.value);
               setPage(1);
             }}
-            className="field w-44"
+            className="field"
           />
         </div>
         <PeoplePicker
