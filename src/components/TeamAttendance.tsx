@@ -7,6 +7,7 @@ import { daysAgoLocal, todayLocal } from '@/lib/format';
 import { AttendanceTable } from './AttendanceTable';
 import { Pagination } from './Pagination';
 import { PeoplePicker, type PeopleSelection } from './PeoplePicker';
+import { SectionLoader } from './Loader';
 
 const PAGE_SIZE = 20;
 
@@ -93,9 +94,7 @@ export function TeamAttendance() {
             </button>
           </div>
         ) : loading && !data ? (
-          <p role="status" className="text-slate-500">
-            Loading team attendance...
-          </p>
+          <SectionLoader label="Loading team attendance..." />
         ) : data && data.data.length === 0 ? (
           <p className="empty-state">No attendance records for these filters.</p>
         ) : data ? (

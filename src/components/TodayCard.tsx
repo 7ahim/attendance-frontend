@@ -6,6 +6,7 @@ import { api, ApiError, errorMessage } from '@/lib/api';
 import { formatDate, formatMinutes, formatTime, todayLocal } from '@/lib/format';
 import { useAuth } from './AuthProvider';
 import { Badge } from './Badge';
+import { SectionLoader } from './Loader';
 
 interface TodayCardProps {
   onChanged?: () => void; // called after a successful check in/out so the history can refresh
@@ -59,9 +60,7 @@ export function TodayCard({ onChanged }: TodayCardProps) {
 
   if (loading && !data) {
     return (
-      <p role="status" className="text-slate-500">
-        Loading today&apos;s status...
-      </p>
+      <SectionLoader label="Loading today's status..." />
     );
   }
 

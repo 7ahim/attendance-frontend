@@ -6,6 +6,7 @@ import { api } from '@/lib/api';
 import { daysAgoLocal, todayLocal } from '@/lib/format';
 import { AttendanceTable } from './AttendanceTable';
 import { Pagination } from './Pagination';
+import { SectionLoader } from './Loader';
 
 const PAGE_SIZE = 20;
 
@@ -74,9 +75,7 @@ export function AttendanceHistory({ refreshKey = 0 }: { refreshKey?: number }) {
             </button>
           </div>
         ) : loading && !data ? (
-          <p role="status" className="text-slate-500">
-            Loading history...
-          </p>
+          <SectionLoader label="Loading history..." />
         ) : data && data.data.length === 0 ? (
           <p className="empty-state">No attendance records for this period.</p>
         ) : data ? (

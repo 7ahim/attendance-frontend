@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useEffect, type ReactNode } from 'react';
 import type { Role } from '@/lib/types';
 import { useAuth } from './AuthProvider';
+import { FullPageLoader } from './Loader';
 
 interface RequireRoleProps {
   roles?: Role[]; // leave out to allow any logged-in user
@@ -21,11 +22,7 @@ export function RequireRole({ roles, children }: RequireRoleProps) {
   }, [status, router]);
 
   if (status === 'loading') {
-    return (
-      <p role="status" className="py-6 text-slate-500">
-        Loading...
-      </p>
-    );
+    return <FullPageLoader delayed />;
   }
 
   if (status === 'error') {
@@ -40,11 +37,7 @@ export function RequireRole({ roles, children }: RequireRoleProps) {
   }
 
   if (status === 'unauthenticated' || !user) {
-    return (
-      <p role="status" className="py-6 text-slate-500">
-        Redirecting to login...
-      </p>
-    );
+    return <FullPageLoader label="Redirecting to login..." delayed />;
   }
 
   if (roles && !roles.includes(user.role)) {

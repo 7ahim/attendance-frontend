@@ -3,6 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 import { useAuth } from '@/components/AuthProvider';
+import { FullPageLoader } from '@/components/Loader';
 
 // The home page has no content: it only sends people to the right place.
 export default function HomePage() {
@@ -21,9 +22,5 @@ export default function HomePage() {
       </p>
     );
   }
-  return (
-    <p role="status" className="text-slate-500">
-      Loading...
-    </p>
-  );
+  return <FullPageLoader delayed />;
 }

@@ -8,6 +8,7 @@ import { currentMonthLocal } from '@/lib/format';
 import { useAuth } from './AuthProvider';
 import { PeoplePicker, type PeopleSelection } from './PeoplePicker';
 import { ReportSummary } from './ReportSummary';
+import { SectionLoader } from './Loader';
 
 const MONTH_PATTERN = /^\d{4}-(0[1-9]|1[0-2])$/;
 
@@ -97,9 +98,7 @@ export function MonthlyReport() {
             </button>
           </div>
         ) : loading && !data ? (
-          <p role="status" className="text-slate-500">
-            Loading report...
-          </p>
+          <SectionLoader label="Loading report..." />
         ) : data && data.data.length === 0 ? (
           <p className="empty-state">No data for this selection.</p>
         ) : data ? (

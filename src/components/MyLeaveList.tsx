@@ -6,6 +6,7 @@ import { api } from '@/lib/api';
 import type { LeaveStatus } from '@/lib/types';
 import { LeaveTable } from './LeaveTable';
 import { Pagination } from './Pagination';
+import { SectionLoader } from './Loader';
 
 const PAGE_SIZE = 20;
 
@@ -56,9 +57,7 @@ export function MyLeaveList({ refreshKey = 0 }: { refreshKey?: number }) {
             </button>
           </div>
         ) : loading && !data ? (
-          <p role="status" className="text-slate-500">
-            Loading leave requests...
-          </p>
+          <SectionLoader label="Loading leave requests..." />
         ) : data && data.data.length === 0 ? (
           <p className="empty-state">
             {status ? 'No requests with this status.' : 'You have not requested any leave yet.'}

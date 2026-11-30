@@ -7,6 +7,7 @@ import type { LeaveListItem } from '@/lib/types';
 import { useAuth } from './AuthProvider';
 import { LeaveTable } from './LeaveTable';
 import { Pagination } from './Pagination';
+import { SectionLoader } from './Loader';
 
 const PAGE_SIZE = 20;
 
@@ -90,9 +91,7 @@ export function PendingLeave() {
           </button>
         </div>
       ) : loading && !data ? (
-        <p role="status" className="text-slate-500">
-          Loading leave requests...
-        </p>
+        <SectionLoader label="Loading leave requests..." />
       ) : data && data.data.length === 0 ? (
         <p className="empty-state">No pending leave requests.</p>
       ) : data ? (
