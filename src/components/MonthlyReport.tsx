@@ -7,6 +7,7 @@ import { saveBlob } from '@/lib/download';
 import { currentMonthLocal } from '@/lib/format';
 import { useAuth } from './AuthProvider';
 import { PeoplePicker, type PeopleSelection } from './PeoplePicker';
+import { ReportSummary } from './ReportSummary';
 
 const MONTH_PATTERN = /^\d{4}-(0[1-9]|1[0-2])$/;
 
@@ -48,14 +49,14 @@ export function MonthlyReport() {
   }
 
   return (
-    <section aria-labelledby="report-heading">
+    <section aria-labelledby="report-heading" className="space-y-4">
       <h2 id="report-heading" className="sr-only">
         Monthly attendance summary
       </h2>
 
-      <div className="flex flex-wrap items-end gap-3">
+      <div className="toolbar">
         <div>
-          <label htmlFor="report-month" className="block text-sm">
+          <label htmlFor="report-month" className="label">
             Month
           </label>
           <input
@@ -63,7 +64,7 @@ export function MonthlyReport() {
             type="month"
             value={month}
             onChange={(e) => setMonth(e.target.value)}
-            className="rounded border border-slate-300 px-2 py-1"
+            className="field w-44"
           />
         </div>
         <PeoplePicker value={people} onChange={setPeople} />
@@ -71,68 +72,67 @@ export function MonthlyReport() {
           type="button"
           onClick={downloadCsv}
           disabled={downloading || monthError !== null}
-          className="rounded bg-slate-900 px-4 py-1.5 text-white hover:bg-slate-700 disabled:opacity-50"
+          className="btn btn-primary sm:ml-auto"
         >
           {downloading ? 'Downloading...' : 'Download CSV'}
         </button>
       </div>
 
       {downloadError && (
-        <p role="alert" className="mt-3 rounded border border-red-200 bg-red-50 p-2 text-sm text-red-800">
+        <p role="alert" className="alert alert-error">
           {downloadError}
         </p>
       )}
 
-      <div className="mt-4">
+      <div>
         {monthError ? (
-          <p role="alert" className="text-sm text-red-700">
+          <p role="alert" className="field-error">
             {monthError}
           </p>
         ) : error ? (
-          <div role="alert" className="rounded border border-red-200 bg-red-50 p-4 text-red-800">
+          <div role="alert" className="alert alert-error">
             <p>{error}</p>
-            <button
-              type="button"
-              onClick={reload}
-              className="mt-2 rounded bg-red-700 px-3 py-1 text-white hover:bg-red-800"
-            >
+            <button type="button" onClick={reload} className="btn btn-danger btn-sm mt-3">
               Try again
             </button>
           </div>
         ) : loading && !data ? (
-          <p role="status" className="text-slate-600">
+          <p role="status" className="text-slate-500">
             Loading report...
           </p>
         ) : data && data.data.length === 0 ? (
-          <p className="rounded bg-white p-4 text-slate-600 shadow">No data for this selection.</p>
+          <p className="empty-state">No data for this selection.</p>
         ) : data ? (
-          <div className="overflow-x-auto rounded-lg bg-white shadow">
-            <table className="w-full text-left text-sm">
-              <thead className="border-b bg-slate-50 text-slate-600">
-                <tr>
-                  <th className="px-3 py-2">Employee</th>
-                  <th className="px-3 py-2">Department</th>
-                  <th className="px-3 py-2">Days present</th>
-                  <th className="px-3 py-2">Late</th>
-                  <th className="px-3 py-2">Left early</th>
-                  <th className="px-3 py-2">Leave days</th>
-                  <th className="px-3 py-2">Total hours</th>
-                </tr>
-              </thead>
-              <tbody>
-                {data.data.map((row) => (
-                  <tr key={row.userId} className="border-b last:border-0">
-                    <td className="px-3 py-2">{row.name}</td>
-                    <td className="px-3 py-2">{row.departmentName ?? '-'}</td>
-                    <td className="px-3 py-2">{row.daysPresent}</td>
-                    <td className="px-3 py-2">{row.lateCount}</td>
-                    <td className="px-3 py-2">{row.earlyLeaveCount}</td>
-                    <td className="px-3 py-2">{row.leaveDays}</td>
-                    <td className="px-3 py-2">{`${row.totalHours} h`}</td>
+          <div className="space-y-4">
+            <ReportSummary rows={data.data} />
+            <div className="table-wrap">
+              <table className="data-table">
+                <thead>
+                  <tr>
+                    <th>Employee</th>
+                    <th>Department</th>
+                    <th>Days present</th>
+                    <th>Late</th>
+                    <th>Left early</th>
+                    <th>Leave days</th>
+                    <th>Total hours</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {data.data.map((row) => (
+                    <tr key={row.userId}>
+                      <td className="font-medium text-slate-900">{row.name}</td>
+                      <td>{row.departmentName ?? '-'}</td>
+                      <td className="tabular-nums">{row.daysPresent}</td>
+                      <td className="tabular-nums">{row.lateCount}</td>
+                      <td className="tabular-nums">{row.earlyLeaveCount}</td>
+                      <td className="tabular-nums">{row.leaveDays}</td>
+                      <td className="tabular-nums">{`${row.totalHours} h`}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         ) : null}
       </div>
