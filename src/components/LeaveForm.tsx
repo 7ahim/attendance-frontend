@@ -148,7 +148,7 @@ export function LeaveForm({ onCreated }: { onCreated?: () => void }) {
         )}
       </div>
 
-      <button type="submit" disabled={submitting} className="btn btn-primary">
+      <button type="submit" disabled={submitting} className="btn btn-primary w-full sm:w-auto">
         {submitting ? 'Submitting...' : 'Submit request'}
       </button>
     </form>

@@ -9,11 +9,11 @@ export function Pagination({ page, limit, total, onPageChange }: PaginationProps
   const pages = Math.max(1, Math.ceil(total / limit));
 
   return (
-    <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm text-slate-600">
+    <div className="mt-4 flex flex-col gap-3 text-sm text-slate-600 sm:flex-row sm:items-center sm:justify-between">
       <span>
         Page {page} of {pages} ({total} records)
       </span>
-      <div className="flex gap-2">
+      <div className="grid grid-cols-2 gap-2 sm:flex">
         <button
           type="button"
           onClick={() => onPageChange(page - 1)}
