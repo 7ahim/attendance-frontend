@@ -17,8 +17,9 @@ import type {
   ValidationDetail,
 } from './types';
 
-// Baked in at build time (see next.config.ts and the Dockerfile build arg).
-const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3000').replace(/\/+$/, '');
+// Requests go to /api on this same site. next.config.ts rewrites /api/* to the real backend
+// (NEXT_PUBLIC_API_URL), so the login cookie is first-party and works on every browser/device.
+const API_URL = '/api';
 
 // The one error type the whole app handles. status 0 means "could not reach the server".
 export class ApiError extends Error {
