@@ -1,26 +1,15 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
-import { useEffect } from 'react';
-import { useAuth } from '@/components/AuthProvider';
-import { FullPageLoader } from '@/components/Loader';
+import { RequireRole } from '@/components/RequireRole';
+import { TeamAttendance } from '@/components/TeamAttendance';
 
-// The home page has no content: it only sends people to the right place.
-export default function HomePage() {
-  const { status } = useAuth();
-  const router = useRouter();
-
-  useEffect(() => {
-    if (status === 'authenticated') router.replace('/dashboard');
-    if (status === 'unauthenticated') router.replace('/login');
-  }, [status, router]);
-
-  if (status === 'error') {
-    return (
-      <p role="alert" className="alert alert-error">
-        We could not reach the server. Please try again later.
-      </p>
-    );
-  }
-  return <FullPageLoader />;
+export default function TeamPage() {
+  return (
+    <RequireRole roles={['manager', 'admin']}>
+      <div className="space-y-6">
+        <h1 className="page-title">Team attendance</h1>
+        <TeamAttendance />
+      </div>
+    </RequireRole>
+  );
 }
