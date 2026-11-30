@@ -130,6 +130,27 @@ export interface DepartmentMember {
   isActive: boolean;
 }
 
+// ---------- account management (admin only) ----------
+
+// A row of GET /users.
+export interface ManagedUser {
+  id: string;
+  name: string;
+  email: string;
+  role: Role;
+  departmentId: string | null;
+  departmentName: string | null;
+  createdAt: string;
+}
+
+export interface NewUser {
+  name: string;
+  email: string;
+  password: string;
+  role: Role;
+  departmentId?: string | null; // required for managers and employees, not allowed for admins
+}
+
 // ---------- errors ----------
 
 // Backend validation errors (HTTP 400) list what is wrong per field.

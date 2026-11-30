@@ -7,8 +7,10 @@ import type {
   LeaveListItem,
   LeaveQuery,
   LeaveRequest,
+  ManagedUser,
   MonthlyReport,
   NewLeaveRequest,
+  NewUser,
   Paginated,
   ReportQuery,
   User,
@@ -89,6 +91,12 @@ async function request<T>(method: string, path: string, options: SendOptions = {
   return (await res.json()) as T;
 }
 
+// For answers with no body (HTTP 204), such as DELETE.
+async function requestNoContent(method: string, path: string): Promise<void> {
+  const res = await send(method, path);
+  if (!res.ok) throw await toApiError(res);
+}
+
 // Turns any error into text that is safe and friendly to show on screen.
 export function errorMessage(err: unknown): string {
   if (err instanceof ApiError) {
@@ -136,6 +144,12 @@ export const api = {
     if (!res.ok) throw await toApiError(res);
     return res.blob();
   },
+
+  // accounts (admin only). "Delete" deactivates: history stays, the person can no longer log in.
+  users: (query: { page?: number; limit?: number } = {}) =>
+    request<Paginated<ManagedUser>>('GET', '/users', { query }),
+  createUser: (body: NewUser) => request<{ user: ManagedUser }>('POST', '/users', { body }),
+  deleteUser: (id: string) => requestNoContent('DELETE', `/users/${id}`),
 
   // departments (fill the filter dropdowns for managers/admins)
   departments: () => request<{ data: Department[] }>('GET', '/departments'),
