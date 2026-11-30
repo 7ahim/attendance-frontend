@@ -5,12 +5,12 @@ import { LeaveForm } from '@/components/LeaveForm';
 import { MyLeaveList } from '@/components/MyLeaveList';
 import { RequireRole } from '@/components/RequireRole';
 
-// Every role can ask for leave (the backend allows it), so no role restriction here.
+// Managers and employees can ask for leave. Admins cannot (the backend refuses it too).
 export default function LeavePage() {
   const [refreshKey, setRefreshKey] = useState(0);
 
   return (
-    <RequireRole>
+    <RequireRole roles={['manager', 'employee']}>
       <div className="space-y-6">
         <h1 className="page-title">My leave</h1>
         <LeaveForm onCreated={() => setRefreshKey((n) => n + 1)} />
