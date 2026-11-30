@@ -25,7 +25,7 @@ describe('api client', () => {
     await expect(api.deleteUser('u1')).resolves.toBeUndefined();
 
     const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
-    expect(url).toBe('http://localhost:3000/users/u1');
+    expect(url).toBe('/api/users/u1');
     expect(init.method).toBe('DELETE');
   });
 
@@ -46,7 +46,7 @@ describe('api client', () => {
 
     expect(result.user.name).toBe('Eva');
     const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
-    expect(url).toBe('http://localhost:3000/auth/me');
+    expect(url).toBe('/api/auth/me');
     expect(init.credentials).toBe('include');
   });
 
@@ -66,7 +66,7 @@ describe('api client', () => {
     await api.myAttendance({ from: '2026-03-01', to: '', userId: undefined });
 
     const [url] = fetchMock.mock.calls[0] as [string];
-    expect(url).toBe('http://localhost:3000/attendance/me?from=2026-03-01');
+    expect(url).toBe('/api/attendance/me?from=2026-03-01');
   });
 
   it('throws an ApiError carrying the backend message and status', async () => {
