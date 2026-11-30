@@ -1,33 +1,39 @@
 import { formatDate, formatMinutes, formatTime } from '@/lib/format';
 import type { AttendanceListItem } from '@/lib/types';
+import { Avatar } from './Avatar';
 import { Badge } from './Badge';
 
 interface AttendanceTableProps {
   rows: AttendanceListItem[];
-  showEmployee?: boolean; // the team page (STEP 5) shows who each row belongs to
+  showEmployee?: boolean; // the team page shows who each row belongs to
 }
 
 // Every value is rendered as plain text by React, never as HTML.
 export function AttendanceTable({ rows, showEmployee = false }: AttendanceTableProps) {
   return (
-    <div className="overflow-x-auto rounded-lg bg-white shadow">
-      <table className="w-full text-left text-sm">
-        <thead className="border-b bg-slate-50 text-slate-600">
+    <div className="table-wrap">
+      <table className="data-table">
+        <thead>
           <tr>
-            <th className="px-3 py-2">Date</th>
-            {showEmployee && <th className="px-3 py-2">Employee</th>}
-            <th className="px-3 py-2">Status</th>
-            <th className="px-3 py-2">Check in</th>
-            <th className="px-3 py-2">Check out</th>
-            <th className="px-3 py-2">Hours</th>
+            <th>Date</th>
+            {showEmployee && <th>Employee</th>}
+            <th>Status</th>
+            <th>Clock-in &amp; Out</th>
           </tr>
         </thead>
         <tbody>
           {rows.map((row) => (
-            <tr key={row.id ?? `${row.userId}-${row.workDate}`} className="border-b last:border-0">
-              <td className="px-3 py-2">{formatDate(row.workDate)}</td>
-              {showEmployee && <td className="px-3 py-2">{row.userName}</td>}
-              <td className="space-x-1 px-3 py-2">
+            <tr key={row.id ?? `${row.userId}-${row.workDate}`}>
+              <td className="whitespace-nowrap font-medium text-slate-900">{formatDate(row.workDate)}</td>
+              {showEmployee && (
+                <td>
+                  <div className="flex items-center gap-3">
+                    <Avatar name={row.userName} />
+                    <span className="font-medium text-slate-900">{row.userName}</span>
+                  </div>
+                </td>
+              )}
+              <td className="space-x-1">
                 {row.status === 'on_leave' ? (
                   <Badge tone="blue">On leave</Badge>
                 ) : row.checkOutAt ? (
@@ -38,9 +44,33 @@ export function AttendanceTable({ rows, showEmployee = false }: AttendanceTableP
                 {row.isLate && <Badge tone="amber">Late</Badge>}
                 {row.leftEarly && <Badge tone="orange">Left early</Badge>}
               </td>
-              <td className="px-3 py-2">{formatTime(row.checkInAt)}</td>
-              <td className="px-3 py-2">{formatTime(row.checkOutAt)}</td>
-              <td className="px-3 py-2">{formatMinutes(row.workedMinutes)}</td>
+              <td>
+                {row.checkInAt ? (
+                  // check-in time, a line with the hours worked, check-out time.
+                  // A late check-in and an early check-out are shown in orange.
+                  <div className="flex items-center gap-3 whitespace-nowrap tabular-nums">
+                    <span className={`font-medium ${row.isLate ? 'text-orange-600' : 'text-slate-900'}`}>
+                      {formatTime(row.checkInAt)}
+                    </span>
+                    <span className="flex items-center gap-1.5 text-xs text-slate-500">
+                      <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-slate-300" />
+                      <span aria-hidden="true" className="h-px w-4 bg-slate-300" />
+                      <span>{formatMinutes(row.workedMinutes)}</span>
+                      <span aria-hidden="true" className="h-px w-4 bg-slate-300" />
+                      <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-slate-300" />
+                    </span>
+                    <span
+                      className={`font-medium ${
+                        !row.checkOutAt ? 'text-slate-400' : row.leftEarly ? 'text-orange-600' : 'text-slate-900'
+                      }`}
+                    >
+                      {formatTime(row.checkOutAt)}
+                    </span>
+                  </div>
+                ) : (
+                  <span className="text-slate-400">-</span>
+                )}
+              </td>
             </tr>
           ))}
         </tbody>
