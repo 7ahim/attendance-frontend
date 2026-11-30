@@ -35,14 +35,14 @@ export function TeamAttendance() {
   );
 
   return (
-    <section aria-labelledby="team-heading">
+    <section aria-labelledby="team-heading" className="space-y-4">
       <h2 id="team-heading" className="sr-only">
         Team attendance records
       </h2>
 
-      <div className="flex flex-wrap items-end gap-3">
+      <div className="toolbar">
         <div>
-          <label htmlFor="team-from" className="block text-sm">
+          <label htmlFor="team-from" className="label">
             From
           </label>
           <input
@@ -53,11 +53,11 @@ export function TeamAttendance() {
               setFrom(e.target.value);
               setPage(1);
             }}
-            className="rounded border border-slate-300 px-2 py-1"
+            className="field w-44"
           />
         </div>
         <div>
-          <label htmlFor="team-to" className="block text-sm">
+          <label htmlFor="team-to" className="label">
             To
           </label>
           <input
@@ -68,7 +68,7 @@ export function TeamAttendance() {
               setTo(e.target.value);
               setPage(1);
             }}
-            className="rounded border border-slate-300 px-2 py-1"
+            className="field w-44"
           />
         </div>
         <PeoplePicker
@@ -80,30 +80,24 @@ export function TeamAttendance() {
         />
       </div>
 
-      <div className="mt-4">
+      <div>
         {rangeError ? (
-          <p role="alert" className="text-sm text-red-700">
+          <p role="alert" className="field-error">
             {rangeError}
           </p>
         ) : error ? (
-          <div role="alert" className="rounded border border-red-200 bg-red-50 p-4 text-red-800">
+          <div role="alert" className="alert alert-error">
             <p>{error}</p>
-            <button
-              type="button"
-              onClick={reload}
-              className="mt-2 rounded bg-red-700 px-3 py-1 text-white hover:bg-red-800"
-            >
+            <button type="button" onClick={reload} className="btn btn-danger btn-sm mt-3">
               Try again
             </button>
           </div>
         ) : loading && !data ? (
-          <p role="status" className="text-slate-600">
+          <p role="status" className="text-slate-500">
             Loading team attendance...
           </p>
         ) : data && data.data.length === 0 ? (
-          <p className="rounded bg-white p-4 text-slate-600 shadow">
-            No attendance records for these filters.
-          </p>
+          <p className="empty-state">No attendance records for these filters.</p>
         ) : data ? (
           <>
             <AttendanceTable rows={data.data} showEmployee />

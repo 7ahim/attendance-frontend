@@ -69,23 +69,23 @@ export function LeaveForm({ onCreated }: { onCreated?: () => void }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-4 rounded-lg bg-white p-4 shadow">
-      <h2 className="font-semibold">Request leave</h2>
+    <form onSubmit={handleSubmit} noValidate className="card max-w-2xl space-y-5">
+      <h2 className="section-title">Request leave</h2>
 
       {success && (
-        <p role="status" className="rounded border border-green-200 bg-green-50 p-2 text-sm text-green-800">
+        <p role="status" className="alert alert-success">
           Leave request submitted. It is waiting for approval.
         </p>
       )}
       {formError && (
-        <p role="alert" className="rounded border border-red-200 bg-red-50 p-2 text-sm text-red-800">
+        <p role="alert" className="alert alert-error">
           {formError}
         </p>
       )}
 
-      <div className="flex flex-wrap gap-4">
+      <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="leave-start" className="block text-sm font-medium">
+          <label htmlFor="leave-start" className="label">
             Start date
           </label>
           <input
@@ -96,17 +96,17 @@ export function LeaveForm({ onCreated }: { onCreated?: () => void }) {
             onChange={(e) => setStartDate(e.target.value)}
             aria-invalid={fieldErrors.startDate ? true : undefined}
             aria-describedby={fieldErrors.startDate ? 'leave-start-error' : undefined}
-            className="mt-1 rounded border border-slate-300 px-2 py-1"
+            className="field"
           />
           {fieldErrors.startDate && (
-            <p id="leave-start-error" className="mt-1 text-sm text-red-700">
+            <p id="leave-start-error" className="field-error">
               {fieldErrors.startDate}
             </p>
           )}
         </div>
 
         <div>
-          <label htmlFor="leave-end" className="block text-sm font-medium">
+          <label htmlFor="leave-end" className="label">
             End date
           </label>
           <input
@@ -117,10 +117,10 @@ export function LeaveForm({ onCreated }: { onCreated?: () => void }) {
             onChange={(e) => setEndDate(e.target.value)}
             aria-invalid={fieldErrors.endDate ? true : undefined}
             aria-describedby={fieldErrors.endDate ? 'leave-end-error' : undefined}
-            className="mt-1 rounded border border-slate-300 px-2 py-1"
+            className="field"
           />
           {fieldErrors.endDate && (
-            <p id="leave-end-error" className="mt-1 text-sm text-red-700">
+            <p id="leave-end-error" className="field-error">
               {fieldErrors.endDate}
             </p>
           )}
@@ -128,7 +128,7 @@ export function LeaveForm({ onCreated }: { onCreated?: () => void }) {
       </div>
 
       <div>
-        <label htmlFor="leave-reason" className="block text-sm font-medium">
+        <label htmlFor="leave-reason" className="label">
           Reason
         </label>
         <textarea
@@ -139,20 +139,16 @@ export function LeaveForm({ onCreated }: { onCreated?: () => void }) {
           onChange={(e) => setReason(e.target.value)}
           aria-invalid={fieldErrors.reason ? true : undefined}
           aria-describedby={fieldErrors.reason ? 'leave-reason-error' : undefined}
-          className="mt-1 w-full rounded border border-slate-300 px-3 py-2"
+          className="field"
         />
         {fieldErrors.reason && (
-          <p id="leave-reason-error" className="mt-1 text-sm text-red-700">
+          <p id="leave-reason-error" className="field-error">
             {fieldErrors.reason}
           </p>
         )}
       </div>
 
-      <button
-        type="submit"
-        disabled={submitting}
-        className="rounded bg-slate-900 px-4 py-2 text-white hover:bg-slate-700 disabled:opacity-50"
-      >
+      <button type="submit" disabled={submitting} className="btn btn-primary">
         {submitting ? 'Submitting...' : 'Submit request'}
       </button>
     </form>

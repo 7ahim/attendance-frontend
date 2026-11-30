@@ -11,22 +11,22 @@ const STATUS_BADGE: Record<LeaveStatus, { tone: BadgeTone; label: string }> = {
 
 interface LeaveTableProps {
   rows: LeaveListItem[];
-  showEmployee?: boolean; // the approvals page (STEP 5) shows who asked
+  showEmployee?: boolean; // the approvals page shows who asked
   actions?: (row: LeaveListItem) => ReactNode; // the approvals page adds Approve/Reject buttons
 }
 
 // Every value is rendered as plain text by React, never as HTML.
 export function LeaveTable({ rows, showEmployee = false, actions }: LeaveTableProps) {
   return (
-    <div className="overflow-x-auto rounded-lg bg-white shadow">
-      <table className="w-full text-left text-sm">
-        <thead className="border-b bg-slate-50 text-slate-600">
+    <div className="table-wrap">
+      <table className="data-table">
+        <thead>
           <tr>
-            {showEmployee && <th className="px-3 py-2">Employee</th>}
-            <th className="px-3 py-2">Dates</th>
-            <th className="px-3 py-2">Reason</th>
-            <th className="px-3 py-2">Status</th>
-            {actions && <th className="px-3 py-2">Actions</th>}
+            {showEmployee && <th>Employee</th>}
+            <th>Dates</th>
+            <th>Reason</th>
+            <th>Status</th>
+            {actions && <th>Actions</th>}
           </tr>
         </thead>
         <tbody>
@@ -37,14 +37,14 @@ export function LeaveTable({ rows, showEmployee = false, actions }: LeaveTablePr
                 ? formatDate(row.startDate)
                 : `${formatDate(row.startDate)} to ${formatDate(row.endDate)}`;
             return (
-              <tr key={row.id} className="border-b align-top last:border-0">
-                {showEmployee && <td className="px-3 py-2">{row.userName}</td>}
-                <td className="px-3 py-2">{dates}</td>
-                <td className="max-w-xs break-words px-3 py-2">{row.reason}</td>
-                <td className="px-3 py-2">
+              <tr key={row.id}>
+                {showEmployee && <td className="align-top font-medium text-slate-900">{row.userName}</td>}
+                <td className="whitespace-nowrap align-top">{dates}</td>
+                <td className="max-w-xs break-words align-top">{row.reason}</td>
+                <td className="align-top">
                   <Badge tone={badge.tone}>{badge.label}</Badge>
                 </td>
-                {actions && <td className="px-3 py-2">{actions(row)}</td>}
+                {actions && <td className="align-top">{actions(row)}</td>}
               </tr>
             );
           })}

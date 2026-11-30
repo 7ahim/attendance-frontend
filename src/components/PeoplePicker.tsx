@@ -20,6 +20,7 @@ interface PeoplePickerProps {
 // - Admin: picks a department first, then optionally one employee of it.
 // - Manager: no department dropdown. The backend only ever returns their own department anyway,
 //   so we just list the people of that department.
+// The wrapper uses "contents", so its dropdowns line up in the toolbar of the page that uses it.
 export function PeoplePicker({ value, onChange }: PeoplePickerProps) {
   const { user } = useAuth();
   const isAdmin = user?.role === 'admin';
@@ -36,17 +37,17 @@ export function PeoplePicker({ value, onChange }: PeoplePickerProps) {
   );
 
   return (
-    <div className="flex flex-wrap items-end gap-3">
+    <div className="contents">
       {isAdmin && (
         <div>
-          <label htmlFor="people-department" className="block text-sm">
+          <label htmlFor="people-department" className="label">
             Department
           </label>
           <select
             id="people-department"
             value={value.departmentId}
             onChange={(e) => onChange({ departmentId: e.target.value, userId: '' })}
-            className="rounded border border-slate-300 px-2 py-1"
+            className="field w-52"
           >
             <option value="">All departments</option>
             {departments.data?.data.map((department) => (
@@ -59,7 +60,7 @@ export function PeoplePicker({ value, onChange }: PeoplePickerProps) {
       )}
 
       <div>
-        <label htmlFor="people-user" className="block text-sm">
+        <label htmlFor="people-user" className="label">
           Employee
         </label>
         <select
@@ -67,7 +68,7 @@ export function PeoplePicker({ value, onChange }: PeoplePickerProps) {
           value={value.userId}
           disabled={!departmentId}
           onChange={(e) => onChange({ ...value, userId: e.target.value })}
-          className="rounded border border-slate-300 px-2 py-1 disabled:opacity-50"
+          className="field w-52 disabled:opacity-50"
         >
           <option value="">All employees</option>
           {members.data?.data.map((member) => (
@@ -80,10 +81,10 @@ export function PeoplePicker({ value, onChange }: PeoplePickerProps) {
       </div>
 
       {isAdmin && !departmentId && (
-        <p className="text-sm text-slate-500">Choose a department to pick one employee.</p>
+        <p className="pb-2 text-sm text-slate-500">Choose a department to pick one employee.</p>
       )}
-      {departments.error && <p className="text-sm text-red-700">{departments.error}</p>}
-      {members.error && <p className="text-sm text-red-700">{members.error}</p>}
+      {departments.error && <p className="field-error pb-2">{departments.error}</p>}
+      {members.error && <p className="field-error pb-2">{members.error}</p>}
     </div>
   );
 }
