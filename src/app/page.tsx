@@ -3,6 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 import { useAuth } from '@/components/AuthProvider';
+import { FullPageLoader } from '@/components/Loader';
 
 // The home page has no content: it only sends people to the right place.
 export default function HomePage() {
@@ -15,7 +16,11 @@ export default function HomePage() {
   }, [status, router]);
 
   if (status === 'error') {
-    return <p role="alert">We could not reach the server. Please try again later.</p>;
+    return (
+      <p role="alert" className="alert alert-error">
+        We could not reach the server. Please try again later.
+      </p>
+    );
   }
-  return <p role="status">Loading...</p>;
+  return <FullPageLoader delayed />;
 }

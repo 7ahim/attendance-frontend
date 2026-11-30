@@ -11,9 +11,11 @@ export default function DashboardPage() {
 
   return (
     <RequireRole>
-      <h1 className="mb-4 text-2xl font-semibold">Dashboard</h1>
-      <TodayCard onChanged={() => setRefreshKey((n) => n + 1)} />
-      <AttendanceHistory refreshKey={refreshKey} />
+      <div className="space-y-6">
+        <h1 className="page-title">Dashboard</h1>
+        <TodayCard onChanged={() => setRefreshKey((n) => n + 1)} />
+        <AttendanceHistory refreshKey={refreshKey} />
+      </div>
     </RequireRole>
   );
 }

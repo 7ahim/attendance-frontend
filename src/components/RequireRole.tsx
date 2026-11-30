@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useEffect, type ReactNode } from 'react';
 import type { Role } from '@/lib/types';
 import { useAuth } from './AuthProvider';
+import { FullPageLoader } from './Loader';
 
 interface RequireRoleProps {
   roles?: Role[]; // leave out to allow any logged-in user
@@ -21,22 +22,14 @@ export function RequireRole({ roles, children }: RequireRoleProps) {
   }, [status, router]);
 
   if (status === 'loading') {
-    return (
-      <p role="status" className="p-6 text-slate-600">
-        Loading...
-      </p>
-    );
+    return <FullPageLoader delayed />;
   }
 
   if (status === 'error') {
     return (
-      <div role="alert" className="m-6 rounded border border-red-200 bg-red-50 p-4 text-red-800">
+      <div role="alert" className="alert alert-error">
         <p>We could not reach the server.</p>
-        <button
-          type="button"
-          onClick={retry}
-          className="mt-2 rounded bg-red-700 px-3 py-1 text-white hover:bg-red-800"
-        >
+        <button type="button" onClick={retry} className="btn btn-danger btn-sm mt-3">
           Try again
         </button>
       </div>
@@ -44,19 +37,15 @@ export function RequireRole({ roles, children }: RequireRoleProps) {
   }
 
   if (status === 'unauthenticated' || !user) {
-    return (
-      <p role="status" className="p-6 text-slate-600">
-        Redirecting to login...
-      </p>
-    );
+    return <FullPageLoader label="Redirecting to login..." delayed />;
   }
 
   if (roles && !roles.includes(user.role)) {
     return (
-      <div role="alert" className="m-6 rounded border border-amber-200 bg-amber-50 p-4 text-amber-900">
+      <div role="alert" className="alert alert-warning">
         <h1 className="font-semibold">Not allowed</h1>
         <p className="mt-1">Your role does not have access to this page.</p>
-        <Link href="/dashboard" className="mt-2 inline-block underline">
+        <Link href="/dashboard" className="mt-3 inline-block font-medium underline">
           Back to dashboard
         </Link>
       </div>

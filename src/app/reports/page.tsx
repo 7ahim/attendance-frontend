@@ -6,8 +6,10 @@ import { RequireRole } from '@/components/RequireRole';
 export default function ReportsPage() {
   return (
     <RequireRole roles={['manager', 'admin']}>
-      <h1 className="mb-4 text-2xl font-semibold">Monthly reports</h1>
-      <MonthlyReport />
+      <div className="space-y-6">
+        <h1 className="page-title">Monthly reports</h1>
+        <MonthlyReport />
+      </div>
     </RequireRole>
   );
 }

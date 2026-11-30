@@ -6,6 +6,7 @@ import { api } from '@/lib/api';
 import type { LeaveStatus } from '@/lib/types';
 import { LeaveTable } from './LeaveTable';
 import { Pagination } from './Pagination';
+import { SectionLoader } from './Loader';
 
 const PAGE_SIZE = 20;
 
@@ -20,49 +21,45 @@ export function MyLeaveList({ refreshKey = 0 }: { refreshKey?: number }) {
   );
 
   return (
-    <section aria-labelledby="my-leave-heading" className="mt-6">
-      <h2 id="my-leave-heading" className="font-semibold">
+    <section aria-labelledby="my-leave-heading" className="space-y-3">
+      <h2 id="my-leave-heading" className="section-title">
         My leave requests
       </h2>
 
-      <div className="mt-2">
-        <label htmlFor="leave-status" className="block text-sm">
-          Status
-        </label>
-        <select
-          id="leave-status"
-          value={status}
-          onChange={(e) => {
-            setStatus(e.target.value as LeaveStatus | '');
-            setPage(1);
-          }}
-          className="rounded border border-slate-300 px-2 py-1"
-        >
-          <option value="">All</option>
-          <option value="pending">Pending</option>
-          <option value="approved">Approved</option>
-          <option value="rejected">Rejected</option>
-        </select>
+      <div className="toolbar">
+        <div>
+          <label htmlFor="leave-status" className="label">
+            Status
+          </label>
+          <select
+            id="leave-status"
+            value={status}
+            onChange={(e) => {
+              setStatus(e.target.value as LeaveStatus | '');
+              setPage(1);
+            }}
+            className="field w-44"
+          >
+            <option value="">All</option>
+            <option value="pending">Pending</option>
+            <option value="approved">Approved</option>
+            <option value="rejected">Rejected</option>
+          </select>
+        </div>
       </div>
 
-      <div className="mt-3">
+      <div>
         {error ? (
-          <div role="alert" className="rounded border border-red-200 bg-red-50 p-4 text-red-800">
+          <div role="alert" className="alert alert-error">
             <p>{error}</p>
-            <button
-              type="button"
-              onClick={reload}
-              className="mt-2 rounded bg-red-700 px-3 py-1 text-white hover:bg-red-800"
-            >
+            <button type="button" onClick={reload} className="btn btn-danger btn-sm mt-3">
               Try again
             </button>
           </div>
         ) : loading && !data ? (
-          <p role="status" className="text-slate-600">
-            Loading leave requests...
-          </p>
+          <SectionLoader label="Loading leave requests..." />
         ) : data && data.data.length === 0 ? (
-          <p className="rounded bg-white p-4 text-slate-600 shadow">
+          <p className="empty-state">
             {status ? 'No requests with this status.' : 'You have not requested any leave yet.'}
           </p>
         ) : data ? (

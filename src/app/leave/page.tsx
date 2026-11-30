@@ -11,9 +11,11 @@ export default function LeavePage() {
 
   return (
     <RequireRole>
-      <h1 className="mb-4 text-2xl font-semibold">My leave</h1>
-      <LeaveForm onCreated={() => setRefreshKey((n) => n + 1)} />
-      <MyLeaveList refreshKey={refreshKey} />
+      <div className="space-y-6">
+        <h1 className="page-title">My leave</h1>
+        <LeaveForm onCreated={() => setRefreshKey((n) => n + 1)} />
+        <MyLeaveList refreshKey={refreshKey} />
+      </div>
     </RequireRole>
   );
 }

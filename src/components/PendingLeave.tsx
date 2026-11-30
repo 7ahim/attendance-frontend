@@ -7,6 +7,7 @@ import type { LeaveListItem } from '@/lib/types';
 import { useAuth } from './AuthProvider';
 import { LeaveTable } from './LeaveTable';
 import { Pagination } from './Pagination';
+import { SectionLoader } from './Loader';
 
 const PAGE_SIZE = 20;
 
@@ -53,7 +54,7 @@ export function PendingLeave() {
           aria-label={`Approve request from ${row.userName}`}
           disabled={busyId !== null}
           onClick={() => review(row.id, 'approve')}
-          className="rounded bg-green-700 px-3 py-1 text-white hover:bg-green-800 disabled:opacity-50"
+          className="btn btn-success btn-sm"
         >
           Approve
         </button>
@@ -62,7 +63,7 @@ export function PendingLeave() {
           aria-label={`Reject request from ${row.userName}`}
           disabled={busyId !== null}
           onClick={() => review(row.id, 'reject')}
-          className="rounded bg-red-700 px-3 py-1 text-white hover:bg-red-800 disabled:opacity-50"
+          className="btn btn-danger btn-sm"
         >
           Reject
         </button>
@@ -71,34 +72,28 @@ export function PendingLeave() {
   }
 
   return (
-    <section aria-labelledby="pending-heading">
+    <section aria-labelledby="pending-heading" className="space-y-3">
       <h2 id="pending-heading" className="sr-only">
         Pending leave requests
       </h2>
 
       {actionError && (
-        <p role="alert" className="mb-3 rounded border border-red-200 bg-red-50 p-2 text-sm text-red-800">
+        <p role="alert" className="alert alert-error">
           {actionError}
         </p>
       )}
 
       {error ? (
-        <div role="alert" className="rounded border border-red-200 bg-red-50 p-4 text-red-800">
+        <div role="alert" className="alert alert-error">
           <p>{error}</p>
-          <button
-            type="button"
-            onClick={reload}
-            className="mt-2 rounded bg-red-700 px-3 py-1 text-white hover:bg-red-800"
-          >
+          <button type="button" onClick={reload} className="btn btn-danger btn-sm mt-3">
             Try again
           </button>
         </div>
       ) : loading && !data ? (
-        <p role="status" className="text-slate-600">
-          Loading leave requests...
-        </p>
+        <SectionLoader label="Loading leave requests..." />
       ) : data && data.data.length === 0 ? (
-        <p className="rounded bg-white p-4 text-slate-600 shadow">No pending leave requests.</p>
+        <p className="empty-state">No pending leave requests.</p>
       ) : data ? (
         <>
           <LeaveTable rows={data.data} showEmployee actions={renderActions} />

@@ -6,6 +6,7 @@ import { api } from '@/lib/api';
 import { daysAgoLocal, todayLocal } from '@/lib/format';
 import { AttendanceTable } from './AttendanceTable';
 import { Pagination } from './Pagination';
+import { SectionLoader } from './Loader';
 
 const PAGE_SIZE = 20;
 
@@ -23,14 +24,14 @@ export function AttendanceHistory({ refreshKey = 0 }: { refreshKey?: number }) {
   }, `${from}|${to}|${page}|${refreshKey}`);
 
   return (
-    <section aria-labelledby="history-heading" className="mt-6">
-      <h2 id="history-heading" className="font-semibold">
+    <section aria-labelledby="history-heading" className="space-y-3">
+      <h2 id="history-heading" className="section-title">
         My attendance history
       </h2>
 
-      <div className="mt-2 flex flex-wrap items-end gap-3">
+      <div className="toolbar">
         <div>
-          <label htmlFor="history-from" className="block text-sm">
+          <label htmlFor="history-from" className="label">
             From
           </label>
           <input
@@ -41,11 +42,11 @@ export function AttendanceHistory({ refreshKey = 0 }: { refreshKey?: number }) {
               setFrom(e.target.value);
               setPage(1);
             }}
-            className="rounded border border-slate-300 px-2 py-1"
+            className="field w-44"
           />
         </div>
         <div>
-          <label htmlFor="history-to" className="block text-sm">
+          <label htmlFor="history-to" className="label">
             To
           </label>
           <input
@@ -56,35 +57,27 @@ export function AttendanceHistory({ refreshKey = 0 }: { refreshKey?: number }) {
               setTo(e.target.value);
               setPage(1);
             }}
-            className="rounded border border-slate-300 px-2 py-1"
+            className="field w-44"
           />
         </div>
       </div>
 
-      <div className="mt-3">
+      <div>
         {rangeError ? (
-          <p role="alert" className="text-sm text-red-700">
+          <p role="alert" className="field-error">
             {rangeError}
           </p>
         ) : error ? (
-          <div role="alert" className="rounded border border-red-200 bg-red-50 p-4 text-red-800">
+          <div role="alert" className="alert alert-error">
             <p>{error}</p>
-            <button
-              type="button"
-              onClick={reload}
-              className="mt-2 rounded bg-red-700 px-3 py-1 text-white hover:bg-red-800"
-            >
+            <button type="button" onClick={reload} className="btn btn-danger btn-sm mt-3">
               Try again
             </button>
           </div>
         ) : loading && !data ? (
-          <p role="status" className="text-slate-600">
-            Loading history...
-          </p>
+          <SectionLoader label="Loading history..." />
         ) : data && data.data.length === 0 ? (
-          <p className="rounded bg-white p-4 text-slate-600 shadow">
-            No attendance records for this period.
-          </p>
+          <p className="empty-state">No attendance records for this period.</p>
         ) : data ? (
           <>
             <AttendanceTable rows={data.data} />
