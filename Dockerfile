@@ -1,12 +1,12 @@
 # ---------- 1. install dependencies ----------
-FROM node:22-alpine AS deps
+FROM node:26-alpine AS deps
 WORKDIR /app
 # package-lock.json must be committed: "npm ci" installs exactly the locked versions.
 COPY package.json package-lock.json ./
 RUN npm ci
 
 # ---------- 2. build the app ----------
-FROM node:22-alpine AS builder
+FROM node:26-alpine AS builder
 WORKDIR /app
 
 # NEXT_PUBLIC_API_URL is baked into the JavaScript at BUILD time, so it must be passed here.
@@ -21,7 +21,7 @@ COPY . .
 RUN npm run build
 
 # ---------- 3. small runtime image ----------
-FROM node:22-alpine AS runner
+FROM node:26-alpine AS runner
 WORKDIR /app
 
 ENV NODE_ENV=production
